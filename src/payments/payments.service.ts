@@ -1,15 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { CreatePaymentDto } from './dto/create-payment.dto';
-import { PaymentFactory } from './factories/payment.factory';
+import { PaymentTemplateFactory } from './factories/payment-template.factory';
 
 @Injectable()
 export class PaymentsService {
-  constructor(private readonly paymentFactory: PaymentFactory) {}
+  constructor(
+    private readonly paymentTemplateFactory: PaymentTemplateFactory,
+  ) {}
   async processPayment(createPaymentDto: CreatePaymentDto) {
-    const paymentProvider = this.paymentFactory.create(createPaymentDto.method);
-    return paymentProvider.processPayment(
-      createPaymentDto.amount,
-      createPaymentDto.currency,
-    );
+    const method = createPaymentDto.method;
+    const amount = createPaymentDto.amount;
+
+    const paymentFlow = this.paymentTemplateFactory.create(method);
+    return paymentFlow.process(amount);
   }
 }

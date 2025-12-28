@@ -1,4 +1,4 @@
 export interface PaymentProvider {
-  processPayment(amount: number, currency: string): Promise<string>;
-  refundPayment(transactionId: string, amount: number): Promise<string>;
+  processPayment(amount: number, currency: string): Promise<unknown>;
+  refundPayment(transactionId: string, amount: number): Promise<unknown>;
 }

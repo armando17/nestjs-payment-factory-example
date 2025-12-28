@@ -1,14 +1,23 @@
 /* eslint-disable @typescript-eslint/require-await */
+import { Logger } from '@nestjs/common';
 import { PaymentProvider } from '../interfaces/pyament-provider.interface';
 
 export class PaypalProvider implements PaymentProvider {
-  async processPayment(amount: number, currency: string): Promise<string> {
+  async processPayment(amount: number, currency: string): Promise<unknown> {
     // Implement PayPal payment processing logic here
-    return `Pago de ${currency}${amount} procesado con PayPal`;
+    Logger.log(`Processing PayPal payment of ${currency}${amount}`);
+    return {
+      transactionId: 'tx_456',
+      state: 'approved',
+      gross_amount: amount,
+    };
   }
 
-  async refundPayment(transactionId: string, amount: number): Promise<string> {
+  async refundPayment(transactionId: string, amount: number): Promise<boolean> {
     // Implement PayPal refund logic here
-    return `Reembolso de ${amount} para la transacción ${transactionId} procesado con PayPal`;
+    Logger.log(
+      `Refunding PayPal payment of ${amount} for transaction ${transactionId}`,
+    );
+    return true;
   }
 }
